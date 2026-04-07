@@ -1,0 +1,38 @@
+[project]
+name = "transcribe-tool"
+version = "0.1.0"
+description = "Minimal local CLI for audio transcription with WhisperX diarization."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "ctranslate2==4.3.1",
+    "numpy==1.26.4",
+    "onnxruntime==1.16.3",
+    "torch==2.2.2",
+    "torchaudio==2.2.2",
+    "transformers<5",
+    "whisperx==3.3.1",
+]
+
+[project.scripts]
+transcribe = "transcribe.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/transcribe"]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu", marker = "sys_platform == 'darwin'" },
+]
+torchaudio = [
+    { index = "pytorch-cpu", marker = "sys_platform == 'darwin'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
